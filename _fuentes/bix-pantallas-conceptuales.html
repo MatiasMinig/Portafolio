@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bix · pantallas conceptuales</title>
+<style>
+  :root{
+    --ink:#0e1726; --ink-2:#1c2738; --bg:#f3f5f8; --card:#fff; --line:#e3e8ef; --muted:#64748b;
+    --volt:#ffd60a; --volt-d:#e5bd00; --green:#16a34a; --green-s:#dcfce7; --amber:#d97706; --amber-s:#fef3c7;
+    --blue:#2563eb; --blue-s:#dbeafe; --red:#dc2626; --red-s:#fee2e2; --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#ccd3dd;padding:24px;display:flex;flex-wrap:wrap;gap:24px;color:var(--ink)}
+  .phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .status{height:44px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;padding:0 22px}
+  .bar{background:var(--ink);color:#fff;padding:6px 18px 16px;display:flex;align-items:center;gap:12px}
+  .bar h1{font-size:20px;font-weight:800;flex:1;letter-spacing:-.02em}
+  .logo{display:flex;align-items:center;gap:6px;font-weight:900;font-size:22px;letter-spacing:-.04em}
+  .bolt{width:30px;height:30px;border-radius:9px;background:var(--volt);color:var(--ink);display:grid;place-items:center;font-size:17px}
+  .ico{width:36px;height:36px;border-radius:50%;background:var(--ink-2);display:grid;place-items:center;font-size:16px}
+  .body{flex:1;padding:16px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+  .nav{height:74px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:10px}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
+  .nav div b{font-size:20px;font-weight:400}
+  .nav .on{color:var(--ink)} .nav .on b{background:var(--volt);border-radius:12px;padding:0 14px}
+  .body > *{flex:none}
+  .search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px}
+  .chips{display:flex;gap:8px;overflow:hidden}
+  .chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip small{opacity:.6;margin-left:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .order{display:flex;gap:12px;align-items:flex-start}
+  .veh{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:22px;flex:none}
+  .order .t{flex:1;min-width:0}
+  .order h3{font-size:15px;font-weight:700}
+  .order p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .tk{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;margin-top:8px}
+  .p-ing{background:var(--blue-s);color:var(--blue)} .p-diag{background:#ede9fe;color:#6d28d9}
+  .p-esp{background:var(--amber-s);color:var(--amber)} .p-ok{background:var(--green-s);color:var(--green)}
+  .alert{background:var(--red-s);color:var(--red);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+  .fab{position:absolute;right:16px;bottom:90px;background:var(--volt);color:var(--ink);font-weight:800;font-size:15px;border-radius:18px;padding:16px 20px;box-shadow:0 10px 24px rgba(14,23,38,.25)}
+  .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .field{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px}
+  .field.focus{border-color:var(--ink)}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vopt{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+  .vopt span{font-size:22px}
+  .vopt.on{border-color:var(--ink);background:#fffbe6;box-shadow:inset 0 0 0 1px var(--ink)}
+  .timer{display:flex;align-items:center;gap:8px;background:var(--ink-2);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+  .timer i{color:var(--volt);font-style:normal}
+  .steps{display:flex;gap:6px}.steps div{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps .on{background:var(--volt-d)}
+  .btn{border-radius:16px;padding:17px;text-align:center;font-weight:800;font-size:16px}
+  .btn-volt{background:var(--volt);color:var(--ink)} .btn-ink{background:var(--ink);color:#fff}
+  .btn-wa{background:var(--wa);color:#fff} .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ph{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#334155,#64748b);position:relative;overflow:hidden}
+  .ph::after{content:"";position:absolute;inset:auto 10% 18% 10%;height:38%;border:3px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 40px 40px}
+  .ph.add{background:#fff;border:2px dashed #cbd5e1;display:grid;place-items:center;font-size:24px;color:var(--muted)}
+  .ph.add::after{display:none}
+  .opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:600}
+  .radio{width:20px;height:20px;border-radius:50%;border:2px solid #cbd5e1;flex:none}
+  .opt.sel{border-color:var(--red);background:#fff5f5}.opt.sel .radio{border:6px solid var(--red)}
+  .banner{border-radius:14px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+  .b-red{background:var(--red-s);color:#991b1b}.b-amber{background:var(--amber-s);color:#92400e}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .stockrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .stockrow:last-child{border:0}
+  .stockrow .n{flex:1}.stockrow .n b{font-size:14px;display:block}.stockrow .n small{font-size:12px;color:var(--muted)}
+  .q{display:flex;gap:6px}
+  .q span{font-size:11px;font-weight:700;border-radius:8px;padding:4px 7px}
+  .qd{background:var(--green-s);color:var(--green)}.qr{background:var(--amber-s);color:var(--amber)}
+  .use{background:var(--ink);color:#fff;font-size:12px;font-weight:800;border-radius:10px;padding:8px 10px;white-space:nowrap}
+  .use.off{background:var(--line);color:var(--muted)}
+  .statebar{display:flex;gap:4px}
+  .statebar div{flex:1;text-align:center;font-size:9.5px;font-weight:700;color:var(--muted)}
+  .statebar div i{display:block;height:6px;border-radius:9px;background:var(--line);margin-bottom:5px}
+  .statebar .done i{background:var(--ink)}.statebar .now i{background:var(--volt-d)}.statebar .now{color:var(--ink)}
+  .wa-top{background:#075e54;color:#fff;padding:8px 14px 12px;display:flex;align-items:center;gap:10px}
+  .wa-top .av{width:38px;height:38px;border-radius:50%;background:var(--volt);color:var(--ink);display:grid;place-items:center;font-weight:900}
+  .wa-bg{flex:1;background:#ece5dd;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .bubble{background:#dcf8c6;border-radius:12px 2px 12px 12px;padding:10px 12px;font-size:13px;line-height:1.45;align-self:flex-end;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .bubble .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+  .bubble .mini .ph{border-radius:8px}
+  .bubble small{display:block;text-align:right;color:#5f7d6a;font-size:10.5px;margin-top:4px}
+  .wa-input{background:#f0f0f0;padding:10px;display:flex;gap:8px;align-items:center}
+  .wa-input div:first-child{flex:1;background:#fff;border-radius:999px;padding:11px 14px;font-size:13px;color:#999}
+  .send{width:44px;height:44px;border-radius:50%;background:#128c7e;display:grid;place-items:center;color:#fff;font-size:18px}
+  .line{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .line span:first-child{color:var(--ink-2)}.line b{font-weight:700}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px}
+  .total b{font-size:28px;font-weight:900;letter-spacing:-.03em}
+  .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .pay div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;font-size:12.5px;font-weight:700}
+  .pay .on{border-color:var(--ink);background:#fffbe6;box-shadow:inset 0 0 0 1px var(--ink)}
+  .hint{font-size:12px;color:var(--muted);text-align:center}
+</style></head><body>
+
+<!-- 1. Tablero de órdenes -->
+<div class="phone" id="ordenes">
+  <div class="status"><span>9:41</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="bar"><div class="logo"><div class="bolt">⚡</div>bix</div><h1></h1><div class="ico">🔔</div></div>
+  <div class="body">
+    <div class="row"><div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Taller</div><div style="font-size:13px;color:var(--muted)">12 órdenes activas · hoy</div></div><div class="timer"><i>●</i> En vivo</div></div>
+    <div class="search">🔍&nbsp; Buscar ticket, cliente o teléfono</div>
+    <div class="chips"><div class="chip on">Todas<small>12</small></div><div class="chip">Ingresado<small>3</small></div><div class="chip">Diagnóstico<small>4</small></div><div class="chip">Esperando<small>2</small></div></div>
+    <div class="card order"><div class="veh">🛴</div><div class="t"><div class="row"><span class="tk">#0148 · hace 5 min</span><span class="alert">⚠ LITIO</span></div><h3>Monopatín · Lucas R.</h3><p>No enciende, batería golpeada</p><span class="pill p-ing">● Ingresado</span></div></div>
+    <div class="card order"><div class="veh">🚲</div><div class="t"><span class="tk">#0146 · 1 h</span><h3>E-bike · Carla M.</h3><p>Ruido en motor trasero</p><span class="pill p-diag">● En diagnóstico</span></div></div>
+    <div class="card order"><div class="veh">🚴</div><div class="t"><span class="tk">#0141 · ayer</span><h3>Bicicleta · Martín G.</h3><p>Cambio de cubierta y frenos</p><span class="pill p-esp">● Esperando repuesto</span></div></div>
+    <div class="card order"><div class="veh">🚲</div><div class="t"><span class="tk">#0139 · ayer</span><h3>Bicicleta · Sofía P.</h3><p>Service completo</p><span class="pill p-ok">● Listo para retirar</span></div></div>
+  </div>
+  <div class="fab">＋ Nuevo ingreso</div>
+  <div class="nav"><div class="on"><b>▦</b>Órdenes</div><div><b>▤</b>Stock</div><div><b>＄</b>Venta</div><div><b>⋯</b>Más</div></div>
+</div>
+
+<!-- 2. Nuevo ingreso express -->
+<div class="phone" id="ingreso">
+  <div class="status"><span>9:41</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="bar"><div class="ico">✕</div><h1>Nuevo ingreso</h1><div class="timer"><i>⏱</i> 0:18</div></div>
+  <div class="body" style="gap:14px">
+    <div class="steps"><div class="on"></div><div></div><div></div></div>
+    <div><div class="label">Cliente</div><div class="field focus">Lucas Romero</div></div>
+    <div><div class="label">WhatsApp</div><div class="field">+54 9 11 5555-0148</div></div>
+    <div><div class="label">Tipo de vehículo</div>
+      <div class="vgrid"><div class="vopt"><span>🚴</span>Bicicleta</div><div class="vopt"><span>🚲</span>E-bike</div><div class="vopt on"><span>🛴</span>Monopatín</div><div class="vopt"><span>⋯</span>Otro</div></div></div>
+    <div><div class="label">Motivo de ingreso</div><div class="field" style="height:74px">No enciende después de una caída</div></div>
+    <div class="banner b-amber">⚡ <span><b>Vehículo eléctrico:</b> en el próximo paso se pide el estado de la batería.</span></div>
+  </div>
+  <div style="padding:0 16px 24px;display:grid;gap:8px"><div class="btn btn-volt">Continuar →</div><div class="hint">3 datos obligatorios · menos de 60 segundos</div></div>
+</div>
+
+<!-- 3. Fotos + checklist litio -->
+<div class="phone" id="litio">
+  <div class="status"><span>9:41</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="bar"><div class="ico">←</div><h1>Estado al ingresar</h1><div class="timer"><i>⏱</i> 0:41</div></div>
+  <div class="body" style="gap:14px">
+    <div class="steps"><div class="on"></div><div class="on"></div><div></div></div>
+    <div><div class="row"><div class="label">Fotos del vehículo</div><div class="label" style="color:var(--ink)">3 / 4</div></div>
+      <div class="photos"><div class="ph"></div><div class="ph" style="background:linear-gradient(135deg,#475569,#94a3b8)"></div><div class="ph" style="background:linear-gradient(135deg,#1e293b,#475569)"></div><div class="ph add">📷</div></div></div>
+    <div><div class="label">Batería de litio · obligatorio</div>
+      <div style="display:grid;gap:8px">
+        <div class="opt"><div class="radio"></div>Normal, sin daño visible</div>
+        <div class="opt sel"><div class="radio"></div>Golpeada, hinchada o con humedad</div>
+        <div class="opt"><div class="radio"></div>Batería o repuesto traído por el cliente</div>
+      </div></div>
+    <div class="banner b-red">⚠ <span><b>Alerta de riesgo eléctrico.</b> La orden quedará marcada en el tablero del taller.</span></div>
+    <div><div class="label">Observación (opcional)</div><div class="field" style="color:var(--muted)">Ej.: vehículo deslimitado…</div></div>
+  </div>
+  <div style="padding:0 16px 24px"><div class="btn btn-volt">Guardar orden #0148</div></div>
+</div>
+
+<!-- 4. Comprobante por WhatsApp -->
+<div class="phone" id="whatsapp">
+  <div class="status" style="background:#075e54"><span>9:42</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="wa-top"><span style="font-size:18px">←</span><div class="av">LR</div><div><b style="font-size:15px">Lucas Romero</b><div style="font-size:11.5px;opacity:.8">+54 9 11 5555-0148</div></div></div>
+  <div class="wa-bg">
+    <div style="align-self:center;background:#e1f3fb;color:#4a5b63;font-size:11px;border-radius:8px;padding:4px 10px">HOY</div>
+    <div class="bubble">
+      <div class="mini"><div class="ph"></div><div class="ph" style="background:linear-gradient(135deg,#475569,#94a3b8)"></div><div class="ph" style="background:linear-gradient(135deg,#1e293b,#475569)"></div></div>
+      <b>⚡ Taller Ruedas · Comprobante de ingreso</b><br>
+      Ticket <b>#0148</b> · 19/12 9:41<br>
+      Vehículo: Monopatín eléctrico<br>
+      Motivo: No enciende después de una caída<br>
+      Batería: <b>golpeada</b> ⚠<br><br>
+      <b>Condiciones del taller</b><br>
+      • No respondemos por daños previos ni baterías dañadas.<br>
+      • Repuestos traídos por el cliente sin garantía.<br>
+      • Retiro sin costo hasta 7 días desde el aviso.
+      <small>9:42 ✓✓</small>
+    </div>
+    <div class="bubble"><b>🔧 Ticket #0148:</b> tu monopatín está <b>listo para retirar</b>. Total: $48.500. ¡Te esperamos!<small>Ayer · plantilla "Listo" ✓✓</small></div>
+  </div>
+  <div class="wa-input"><div>Mensaje</div><div class="send">➤</div></div>
+</div>
+
+<!-- 5. Usar en taller (stock compartido) -->
+<div class="phone" id="stock">
+  <div class="status"><span>9:41</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="bar"><div class="ico">←</div><h1>Orden #0141</h1><div class="ico">⋯</div></div>
+  <div class="body">
+    <div class="card"><div class="row"><div><h3 style="font-size:16px">Bicicleta · Martín G.</h3><p style="font-size:12.5px;color:var(--muted)">Cambio de cubierta y frenos</p></div><span class="pill p-diag" style="margin:0">● Diagnóstico</span></div>
+      <div class="statebar" style="margin-top:14px"><div class="done"><i></i>Ingresado</div><div class="now"><i></i>Diagnóstico</div><div><i></i>Esperando</div><div><i></i>Listo</div><div><i></i>Entregado</div></div></div>
+    <div class="search">🔍&nbsp; Buscar repuesto en el stock del local</div>
+    <div class="card" style="padding:4px 14px">
+      <div class="stockrow"><div class="n"><b>Cubierta 29 x 2.10</b><small>$18.900</small></div><div class="q"><span class="qd">2 disp.</span><span class="qr">1 res.</span></div><div class="use">✓ En uso</div></div>
+      <div class="stockrow"><div class="n"><b>Pastillas de freno disco</b><small>$7.200</small></div><div class="q"><span class="qd">6 disp.</span></div><div class="use">Usar en taller</div></div>
+      <div class="stockrow"><div class="n"><b>Cable de freno inox</b><small>$2.300</small></div><div class="q"><span class="qd">14 disp.</span></div><div class="use">Usar en taller</div></div>
+      <div class="stockrow"><div class="n"><b>Cámara 29"</b><small>$5.400</small></div><div class="q"><span class="qr" style="background:var(--red-s);color:var(--red)">0 disp.</span></div><div class="use off">Sin stock</div></div>
+    </div>
+    <div class="banner b-amber">📦 <span><b>Cámara 29" sin stock.</b> ¿Pasar la orden a <b>Esperando repuesto</b>?</span></div>
+    <div class="banner" style="background:#eef2ff;color:#3730a3">⟳ <span>Mostrador ve el stock reservado en tiempo real: no se puede vender una pieza que está en uso en el taller.</span></div>
+  </div>
+  <div class="nav"><div class="on"><b>▦</b>Órdenes</div><div><b>▤</b>Stock</div><div><b>＄</b>Venta</div><div><b>⋯</b>Más</div></div>
+</div>
+
+<!-- 6. Cierre y cobro -->
+<div class="phone" id="cobro">
+  <div class="status"><span>9:41</span><span>▂▄▆ ◉ ▮</span></div>
+  <div class="bar"><div class="ico">←</div><h1>Cobrar orden #0139</h1></div>
+  <div class="body">
+    <div class="card"><div class="row"><div><h3 style="font-size:16px">Sofía P. · Bicicleta</h3><p style="font-size:12.5px;color:var(--muted)">Service completo · ingresó 17/12</p></div><span class="pill p-ok" style="margin:0">● Listo</span></div>
+      <div class="photos" style="margin-top:12px;grid-template-columns:repeat(3,1fr)"><div class="ph"></div><div class="ph" style="background:linear-gradient(135deg,#475569,#94a3b8)"></div><div class="ph" style="background:linear-gradient(135deg,#1e293b,#475569)"></div></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:8px">✓ Comprobante enviado por WhatsApp · 17/12 10:05</div></div>
+    <div class="card">
+      <div class="label">Detalle</div>
+      <div class="line"><span>Cubierta 29 x 2.10 × 1</span><b>$18.900</b></div>
+      <div class="line"><span>Pastillas de freno × 2</span><b>$14.400</b></div>
+      <div class="line"><span>Mano de obra · service</span><b>$15.200</b></div>
+      <div class="total"><span style="font-weight:700">Total</span><b>$48.500</b></div>
+    </div>
+    <div><div class="label">Medio de cobro</div><div class="pay"><div>Efectivo</div><div class="on">Transferencia</div><div>Tarjeta / MP</div></div></div>
+  </div>
+  <div style="padding:0 16px 24px;display:grid;gap:8px"><div class="btn btn-ink">Marcar como entregado</div><div class="hint">Al entregar se descuenta el stock reservado</div></div>
+</div>
+
+</body></html>

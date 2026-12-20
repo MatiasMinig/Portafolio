@@ -1,558 +1,1054 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Matías Minig · Analista Funcional SSR · UX/UI · Testing · IA</title>
+  <meta name="description" content="Analista Funcional SSR con experiencia en relevamiento de requerimientos, documentación funcional, diseño UX/UI, testing e IA aplicada en entornos corporativos. Buenos Aires, Argentina.">
+  <meta name="author" content="Matías Minig">
+  <meta name="theme-color" content="#0b2530">
 
-    <title>Blog Personal Matias</title>
-    <meta content name="description">
-    <meta content name="keywords">
+  <!-- Open Graph: preview al compartir el link en LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matías Minig · Analista Funcional SSR · UX/UI">
+  <meta property="og:description" content="Conecto negocio, tecnología y experiencia de usuario.">
+  <meta property="og:url" content="https://matiasminig.github.io/Portafolio/">
+  <meta property="og:image" content="https://matiasminig.github.io/Portafolio/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Favicons -->
-    <link href="assets/img/favicon.png" rel="icon">
+  <link rel="icon" href="assets/img/favicon.png">
 
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
-      rel="stylesheet">
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
-    <!-- Vendor CSS Files -->
-    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
-      rel="stylesheet">
-    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Bootstrap 5.3 + Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- Template Main CSS File -->
-    <link href="assets/css/style.css" rel="stylesheet">
-  </head>
+  <!-- Estilos propios -->
+  <link href="assets/css/style.css" rel="stylesheet">
 
-  <body>
+  <!-- Aplica el tema guardado antes de pintar (evita el parpadeo) -->
+  <script>
+    try {
+      const t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', t);
+    } catch (e) {}
+  </script>
+</head>
 
-    <!-- ======= Header ======= -->
-    <header id="header">
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav" aria-label="Navegación principal">
       <div class="container">
+        <a class="navbar-brand brand" href="#inicio">
+          <span class="brand-mark">MM</span> Matías Minig
+        </a>
 
-        <h1><a href="index.html">Matias Minig</a></h1>
-        <h2>Soy un <span>Analista de Sistemas </span> de Argentina</h2>
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Cambiar tema claro/oscuro">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
 
-        <nav id="navbar" class="navbar">
-          <ul>
-            <li><a class="nav-link active" href="#header">Inicio</a></li>
-            <li><a class="nav-link" href="#about">Sobre mi</a></li>
-            <li><a class="nav-link" href="#resume">Curriculum</a></li>
-            <li><a class="nav-link" href="#services">Portafolio</a></li>
-            <li><a class="nav-link" href="#contact">Contacto</a></li>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+            <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#bix">Casos UX</a></li>
+            <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+            <li class="nav-item"><a class="nav-link" href="#laboratorio">Desarrollo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
           </ul>
-          <i class="bi bi-list mobile-nav-toggle"></i>
-        </nav><!-- .navbar -->
-
-        <div class="social-links">
-          <a href="https://github.com/MatiasMinig" target="_blank"
-            class="github"><i class="bi bi-github"></i></a>
-          <a href="https://www.linkedin.com/in/matiasminig/" target="_blank"
-            class="linkedin"><i
-              class="bi bi-linkedin"></i></a>
-          <a href="https://linktr.ee/MatiasMinig" target="_blank"><i
-              class="bi bi-layout-text-window-reverse"></i></a>
-          <!-- <a href="./assets/Matias Minig IT En.pdf" target="_blank"><i class="bi bi-file-person"></i></a> -->
-          <a href="./assets/Matias Minig IT Es.pdf" target="_blank"><i
-              class="bi bi-file-person"></i></a>
         </div>
-
       </div>
-    </header><!-- End Header -->
+    </nav>
+  </header>
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
+  <main id="main">
 
-      <!-- ======= About Me ======= -->
-      <div class="about-me container">
-
-        <div class="section-title">
-          <h2>Sobre Mi</h2>
-          <p>Aprende mas de Mi</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/me.jpg" class="img-fluid" alt>
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Analista de Sistemas</h3> <!-- &amp; -->
-            <p class="fst-italic">
-              <p><em>Hola Soy Matias Minig, Soy un Analista de Sistemas con
-                  experiencia en la creación de aplicaciones web robustas y
-                  escalables. <br>
-                  Mi experiencia abarca tanto el front-end como el back-end, lo
-                  que me permite ofrecer soluciones integrales y eficientes.
-                  En busqueda de nuevas oportunidades laborales que me permitan
-                  ampliar mi experiencia y aplicar
-                  mis habilidades y conocimientos en el campo de la tecnología
-                  de la información.<br><br>
-
-                  Me estoy especializando en: <br><br>
-
-                  En el front-end, tengo conocimientos en:
-
-                  HTML5, CSS3 , JavaScript, typeScript, tailwindcss.
-                  Frameworks y bibliotecas como React o Angular
-                  Diseño responsivo y experiencia de usuario (UX/UI)
-                  Preprocesadores CSS como Sass o Less.<br><br>
-
-                  En el back-end, me destaco en: <br><br>
-
-                  Lenguajes como Java o Node.js
-                  Frameworks Express o Spring Boot
-                  Gestión de bases de datos SQL y NoSQL
-                  APIs RESTful y arquitecturas de microservicios
-                  Control de versiones con Git
-                  Metodologías ágiles como Scrum <br><br>
-
-                  Siempre me he destacado por trabajar de manera colaborativa en
-                  equipos, contribuyendo al éxito colectivo y
-                  dispuesto a aprender y enseñar. <br><br> Mi enfoque en los
-                  detalles y mi capacidad de adaptación a los cambios,
-                  respaldados por una sólida comunicación, me han permitido
-                  prosperar en entornos desafiantes.<br><br>
-
-                  Estoy entusiasmado por seguir creciendo profesionalmente y
-                  aportar mis conocimientos en la gestión de
-                  datos y análisis de información para impulsar el éxito de las
-                  organizaciones..<br><br>
-                </em></p>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Disponible para nuevos desafíos</span>
+            <h1 class="hero-title">
+              Conecto <span class="hl">negocio</span>, tecnología y experiencia de usuario.
+            </h1>
+            <p class="hero-lead">
+              Soy <strong>Matías Minig</strong>, Analista Funcional SSR en <strong>Enel Group</strong>.
+              Transformo necesidades del negocio en soluciones digitales multicanal: relevamiento,
+              documentación, diseño UX/UI, testing funcional e IA aplicada.
             </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i>
-                    <strong>Cumpleaños:</strong> <span>8 May 1990</span></li>
-                  <li><i class="bi bi-chevron-right"></i>
-                    <strong>Telefono:</strong> <span>+549
-                      112252-6435</span></li>
-                  <li><i class="bi bi-chevron-right"></i>
-                    <strong>Ciudad:</strong> <span>Buenos Aires,
-                      Argentina</span>
-                  </li>
-                  <!-- <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Disponible</span></li> -->
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Edad:</strong>
-                    <span>34</span></li>
-                  <li><i class="bi bi-chevron-right"></i>
-                    <strong>Estudios:</strong> <span>Analista de Sistemas</span>
-                  </li>
-                  <li><i class="bi bi-chevron-right"></i>
-                    <strong>Email:</strong>
-                    <span>matiasminigsistemas@gmail.com</span>
-                  </li>
-                  <!-- <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span></span></li> -->
-                </ul>
-              </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#contacto" class="btn btn-brand btn-lg">
+                <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Contactarme
+              </a>
+              <a href="assets/Matias-Minig-CV.pdf" class="btn btn-outline-brand btn-lg" target="_blank" rel="noopener">
+                <i class="bi bi-file-earmark-arrow-down me-2" aria-hidden="true"></i>Descargar CV
+              </a>
             </div>
+
+            <ul class="hero-social" aria-label="Redes">
+              <li><a href="https://www.linkedin.com/in/matiasminig/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+              <li><a href="https://github.com/MatiasMinig" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+              <li><a href="https://linktr.ee/MatiasMinig" target="_blank" rel="noopener" aria-label="Linktree"><i class="bi bi-link-45deg"></i></a></li>
+              <li><a href="https://wa.me/5491122526435?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></li>
+              <li><a href="mailto:matiasminigsistemas@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a></li>
+              <!-- Behance: activar cuando haya al menos un proyecto publicado
+              <li><a href="https://www.behance.net/matiasminig" target="_blank" rel="noopener" aria-label="Behance"><i class="bi bi-behance"></i></a></li>
+              -->
+            </ul>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <figure class="hero-photo">
+              <img src="assets/img/perfil.jpg" alt="Foto de perfil de Matías Minig" width="640" height="800">
+              <figcaption class="photo-badge">
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Buenos Aires, Argentina
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-      </div><!-- Fin About Me -->
-
-      <!-- ======= Skills  ======= -->
-      <div class="skills container">
-
-        <div class="section-title">
-          <h2>Habilidades</h2>
+        <!-- Métricas rápidas -->
+        <div class="row g-3 stats reveal">
+          <div class="col-6 col-md-3"><div class="stat"><span class="stat-num">+2</span><span class="stat-label">años como Analista Funcional</span></div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span class="stat-num">4</span><span class="stat-label">canales: web, app, WhatsApp y tótem</span></div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span class="stat-num">+15</span><span class="stat-label">años de experiencia laboral</span></div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span class="stat-num">IA</span><span class="stat-label">aplicada a documentación y testing</span></div></div>
         </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">HTML <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">CSS <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">50%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">Java <i class="val">50%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Metodologías Ágiles <i
-                  class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Sql <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70"
-                  aria-valuemin="0" aria-valuemax="100">
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div><!-- End Skills -->
-
-      <!-- ======= Interests ======= -->
-      <div class="interests container">
-
-        <div class="section-title">
-          <h2>Intereses</h2>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-3 col-md-4">
-            <div class="icon-box">
-              <i class="bi bi-bicycle" style="color: #ffbb2c;"></i>
-              <h3>Ciclismo</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-            <div class="icon-box">
-              <i class="bi bi-bootstrap" style="color: #7333eb;"></i>
-              <h3>Bootstrap</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-            <div class="icon-box">
-              <i class="bi bi-briefcase-fill" style="color: #e80368;"></i>
-              <h3>Viajar</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-lg-0">
-            <div class="icon-box">
-              <i class="bi bi-brightness-high" style="color: #f1db12;"></i>
-              <h3>Clima Soleado</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-camera2" style="color: #47aeff;"></i>
-              <h3>Aprender Fotografía</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-music-player-fill" style="color: #ffa76e;"></i>
-              <h3>Escuchar Música</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-file-code" style="color: #11dbcf;"></i>
-              <h3>Crear Código</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-house-fill" style="color: #4233ff;"></i>
-              <h3>Diseño de viviendas</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-shop" style="color: #b2904f;"></i>
-              <h3>Realizar Compras</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-recycle" style="color: #b20969;"></i>
-              <h3>Cuidado del Medio Ambiente</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-book" style="color: #ff5828;"></i>
-              <h3>Capacitaciones</h3>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-4 mt-4">
-            <div class="icon-box">
-              <i class="bi bi-cup-straw" style="color: #29cc61;"></i>
-              <h3>Mate</h3>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- End Intereses -->
-
-    </section><!-- End About Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Curriculum</h2>
-          <p>Experiencia y Educación</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6">
-            <h3 class="resume-title">Resumen</h3>
-            <div class="resume-item pb-0">
-              <h4>Matias Minig</h4>
-              <p><em>Desarrollador de software con experiencia en Analisis de
-                  procesos y Desarrollo web.
-                  Enfocado en crear soluciones eficientes y escalables. Mi área
-                  de interés, desarrollo web, aplicaciones móviles, aplicaciones
-                  empresariales.
-                  Comprometido con el aprendizaje continuo y la mejora de
-                  habilidades técnicas.
-                </em></p>
-              <p>
-                <ul>
-                  <li>CABA, Buenos Aires, Argentina</li>
-                  <li>(+549) 1122526435</li>
-                  <li>matiasminigsistemas@gmail.com</li>
-                </ul>
-              </p>
-            </div>
-
-            <h3 class="resume-title">Educación</h3>
-            <div class="resume-item">
-              <h4>Técnico Superior en Análisis de Sistemas</h4>
-              <h5>2018 - 2022 (Recibido)</h5>
-              <p><em>Instituto de Formación Técnica Superior N° 16, Lascano
-                  4044, CABA,Argentina</em></p>
-              <p>Plantea como finalidad promover en los estudiantes la
-                construcción de las herramientas intelectuales y
-                prácticas necesarias para la operación, programación y el
-                análisis de sistemas informáticos y fortalecer
-                su identidad como analistas de sistemas.</p>
-            </div>
-            <div class="resume-item">
-              <h4>Técnico Químico</h4>
-              <h5>2003 - 2009 (Recibido)</h5>
-              <p><em>Escuela Técnica N° 27 Hipólito Yrigoyen, Virgilio 1980,
-                  CABA, Argentina</em></p>
-              <p>Supervisar y realizar ensayos en el ámbito industrial.
-                Investigar, programar, dirigir, realizar y/o asesorar respecto
-                de la fabricación y utilización de
-                productos químicos-industriales o procesos industriales en su
-                faz específicamente química.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <h3 class="resume-title">Experiencia Profesional</h3>
-            <!-- Experiencia en analisis de datos -->
-            <div class="resume-item">
-              <h4>Practicas Personales Autodidacta</h4>
-              <h5>Agosto del 2024 - Presente</h5>
-              <p><em>CABA, Buenos Aires, Argentina</em></p>
-              <p>
-                <ul>
-                  <li>Experimento con las últimas características de Java y
-                    Angular para mantenerme actualizado.</li>
-                  <li>HTML5, CSS3, JavaScript, Java, React, bootstrap, tailwindcss, typescript, angularjs, python.</li>
-                    <li>Desarrollo de documentación.</li>
-                    <li>Gestión y manipulación de bases de datos con SQL SERVER,
-                      MySQL y MongoDB.</li>
-                    <li>Metodologías ágiles.</li>
-                    <li>Historial Laboral completo en mi linkedin.</li>
-                  </ul>
-                </p>
-              </div>
-              <!-- Experiencia en analisis de procesos Datawarehouse -->
-              <div class="resume-item">
-                <h4>Analista de Procesos en Datawarehouse</h4>
-                <h5>Febrero del 2024 - Agosto 2024</h5>
-                <p><em>Getronics, CABA, Buenos Aires, Argentina</em></p>
-                <p>
-                  <ul>
-                    <li>Monitoreo de procesos ETL.</li>
-                    <li>Consultas SQL y análisis.</li>
-                    <li>Seguimiento en las cadenas de control M y los procesos
-                      involucrados en las etapas de ETL.</li>
-                    <li>Verificación de métricas de procesos.</li>
-                    <li>Gestión de alarmas tempranas.</li>
-                    <li>Análisis y diagnóstico de incidentes.</li>
-                    <li>Colaboración con especialistas.</li>
-                    <li>Documentar todo conocimiento relevante que contribuya al
-                      desarrollo del equipo y a la realización de tareas de
-                      manera
-                      más eficiente y efectiva.</li>
-                    <li>Informes de seguimiento y avance.</li>
-                    <li>comunicación interna junto con capacitaciones
-                      continuas.</li>
-                  </ul>
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section><!-- End Resume Section -->
-
-      <!-- ======= Portafolio Section ======= -->
-      <section id="services" class="services">
-        <div class="container">
-
-          <div class="section-title">
-            <h2>Portafolio</h2>
-            <p>Mis Proyectos</p>
-          </div>
-
-          <div class="row">
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-              <div class="icon-box">
-                <div class="icon"><i class="bi bi-file-earmark-code"></i></div>
-                <h4><a href="https://wizardly-neumann-4597be.netlify.app/"
-                    target="_blank">Prestamos con React</a></h4>
-                <p>Prácticas de prestamos personales con React</p>
-              </div>
-            </div>
-
-            <div
-              class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
-              <div class="icon-box">
-                <div class="icon"><i class="bx bx-file"></i></div>
-                <h4><a href="https://zealous-mcclintock-6b4c98.netlify.app/"
-                    target="_blank">Rick and morty app</a></h4>
-                <p> web de imagenes de personajes serie con React</p>
-              </div>
-            </div>
-
-            <div
-              class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
-              <div class="icon-box">
-                <div class="icon"><i class="bi bi-file-earmark-code"></i></div>
-                <h4><a href="https://stoic-mcnulty-13bc51.netlify.app/"
-                    target="_blank">Ejercicio Empresa</a></h4>
-                <p>Agenda de empleados para una empresa.</p>
-              </div>
-            </div>
-          </div>
-
-          <br>
-          <div
-            class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-file-earmark-code"></i></div>
-              <h4><a href="https://agenda-react-vite-veterinary.netlify.app/"
-                  target="_blank">Agenda Veterinaria</a></h4>
-              <p>Agenda de empleados para una veterinaria.</p>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </section><!-- End Services Section -->
+    </section>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section class="section" id="sobre-mi">
       <div class="container">
-
-        <div class="section-title">
-          <h2>Contacto</h2>
-          <p>Contácteme</p>
-        </div>
-
-        <div class="row mt-2">
-
-          <div class="col-md-6 d-flex align-items-stretch">
-            <div class="info-box">
-              <i class="bx bx-map"></i>
-              <h3>Mi Ciudad</h3>
-              <p>Velez Sarsfield, CABA, Buenos Aires, Argentina</p>
-            </div>
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5 reveal">
+            <figure class="about-photo">
+              <img src="assets/img/ciclismo.jpg" alt="Matías junto a su bicicleta frente a un mural" loading="lazy" width="880" height="800">
+            </figure>
           </div>
+          <div class="col-lg-7 reveal">
+            <span class="section-kicker">Sobre mí</span>
+            <h2 class="section-title">Del análisis al producto, con el usuario en el centro.</h2>
+            <p>
+              Trabajo como Analista Técnico Funcional en una empresa multinacional del sector energético,
+              participando en proyectos digitales multicanal donde colaboro con equipos técnicos y de negocio
+              a lo largo de todo el ciclo: <strong>análisis, diseño, documentación y validación funcional</strong>.
+            </p>
+            <p>
+              Mi formación como <strong>Técnico Superior en Análisis de Sistemas</strong> y mis años desarrollando
+              sitios web me dan una base técnica sólida para hablar el mismo idioma que los desarrolladores.
+              Antes de la tecnología, trabajé más de una década en <strong>calidad, procesos y seguridad</strong>
+              en la industria farmacéutica y de la construcción: de ahí viene mi atención al detalle.
+            </p>
+            <p>
+              Hoy me interesa seguir creciendo en roles de <strong>Analista Funcional y Diseño UX/UI</strong>,
+              aportando valor en la conexión entre negocio, tecnología y experiencia de usuario.
+            </p>
 
-          <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-            <div class="info-box">
-              <i class="bx bx-share-alt"></i>
-              <h3>Redes Sociales</h3>
-              <div class="social-links">
-                <a href="https://github.com/MatiasMinig" target="_blank"
-                  class="github"><i class="bi bi-github"></i></a>
-                <a href="https://linktr.ee/MatiasMinig" target="_blank"><i
-                    class="bi bi-layout-text-window-reverse"></i></a>
-                <a href="callto:matiasminig" target="_blank"
-                  class="google-plus"><i class="bi bi-skype"></i></a>
-                <a href="https://www.linkedin.com/in/matiasminig/"
-                  target="_blank" class="linkedin"><i
-                    class="bi bi-linkedin"></i></a>
-                <!-- <a href="./assets/Matias Minig IT En.pdf" target="_blank"><i class="bi bi-file-person"></i></a> -->
-                <a href="./assets/Matias Minig IT Es.pdf" target="_blank"><i
-                    class="bi bi-file-person"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mt-4 d-flex align-items-stretch">
-            <div class="info-box">
-              <i class="bx bx-envelope"></i>
-              <h3>Email</h3>
-              <p>matiasminigsistemas@gmail.com</p>
-            </div>
-          </div>
-          <div class="col-md-6 mt-4 d-flex align-items-stretch">
-            <div class="info-box">
-              <i class="bx bx-phone-call"></i>
-              <h3>Celular</h3>
-              <p>+549 112252-6435</p>
-            </div>
+            <h3 class="mini-title">Fuera del trabajo</h3>
+            <ul class="chip-list" aria-label="Intereses">
+              <li class="chip"><i class="bi bi-bicycle"></i> Ciclismo</li>
+              <li class="chip"><i class="bi bi-person-walking"></i> Running</li>
+              <li class="chip"><i class="bi bi-lightning-charge"></i> Calistenia</li>
+              <li class="chip"><i class="bi bi-camera"></i> Fotografía</li>
+              <li class="chip"><i class="bi bi-airplane"></i> Viajar</li>
+              <li class="chip"><i class="bi bi-cup-hot"></i> Mate</li>
+            </ul>
           </div>
         </div>
       </div>
-    </section><!-- End Contacto Section -->
+    </section>
 
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="assets/vendor/purecounter/purecounter.js"></script>
-    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <!-- ===================== QUÉ HAGO ===================== -->
+    <section class="section section-alt" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Qué hago</span>
+          <h2 class="section-title">Cómo aporto valor a un equipo</h2>
+        </div>
 
-    <!-- Template Main JS File -->
-    <script src="assets/js/main.js"></script>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-clipboard2-check"></i></div>
+              <h3>Relevamiento de requerimientos</h3>
+              <p>Entrevistas con stakeholders, análisis del negocio y definición de requerimientos funcionales claros y priorizados.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-diagram-3"></i></div>
+              <h3>Documentación funcional</h3>
+              <p>Flujos, casos de uso, manuales y especificaciones que traducen lo que necesita el negocio en algo que el equipo técnico puede construir.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-vector-pen"></i></div>
+              <h3>Diseño UX/UI</h3>
+              <p>Mockups y prototipos en Figma centrados en el usuario, validados antes de pasar a desarrollo.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-bug"></i></div>
+              <h3>Testing funcional y QA</h3>
+              <p>Planes de prueba y validación en web, app móvil, WhatsApp y tótem. Gestión de incidencias en Jira.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-stars"></i></div>
+              <h3>Soluciones con IA</h3>
+              <p>Requerimientos para chatbots y automatizaciones, y flujos con prompts estructurados para acelerar documentación, análisis y testing.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-people"></i></div>
+              <h3>Puente negocio ↔ tecnología</h3>
+              <p>Comunicación fluida entre áreas de negocio y desarrollo para reducir retrabajo y errores en producción.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  </body>
+    <!-- ===================== EXPERIENCIA ===================== -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Experiencia</span>
+          <h2 class="section-title">Trayectoria profesional</h2>
+        </div>
 
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-meta">
+              <span class="tl-date">Oct 2024 — Presente</span>
+              <span class="badge-now">Actual</span>
+            </div>
+            <div class="tl-card">
+              <h3>Analista Técnico Funcional</h3>
+              <p class="tl-company"><i class="bi bi-building"></i> Enel Group · vía Suministra · Buenos Aires</p>
+              <ul>
+                <li>Relevamiento y análisis de requerimientos del negocio; definición de requerimientos funcionales y técnicos.</li>
+                <li>Mockups y prototipos UX/UI en Figma.</li>
+                <li>Documentación funcional: flujos, manuales y casos de uso.</li>
+                <li>Testing funcional en web, app móvil, WhatsApp y tótem; seguimiento de incidencias en Jira.</li>
+                <li>Definición de soluciones asistidas por IA (chatbots, automatización de respuestas) y flujos con prompts estructurados.</li>
+              </ul>
+              <div class="impact">
+                <strong><i class="bi bi-graph-up-arrow"></i> Impacto</strong>
+                <p>Menos errores en producción gracias al testing estructurado, mejores tiempos de respuesta a usuarios con soluciones basadas en IA y una comunicación más fluida entre negocio y desarrollo.</p>
+              </div>
+              <ul class="tags"><li>Figma</li><li>Jira</li><li>Salesforce</li><li>Grafana</li><li>IA generativa</li><li>Testing funcional</li></ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-meta"><span class="tl-date">Feb 2024 — Jul 2024</span></div>
+            <div class="tl-card">
+              <h3>Analista de Procesos en Datawarehouse</h3>
+              <p class="tl-company"><i class="bi bi-building"></i> Getronics · Argentina</p>
+              <ul>
+                <li>Monitoreo de procesos ETL y seguimiento de cadenas en Control-M.</li>
+                <li>Consultas SQL, verificación de métricas y diagnóstico de incidentes.</li>
+                <li>Documentación de procesos operativos.</li>
+              </ul>
+              <div class="impact">
+                <strong><i class="bi bi-graph-up-arrow"></i> Impacto</strong>
+                <p>Detección temprana de fallas en procesos ETL y mejores tiempos de respuesta ante incidentes.</p>
+              </div>
+              <ul class="tags"><li>SQL</li><li>Teradata</li><li>Control-M</li><li>Unix/Linux</li><li>ETL</li></ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-meta"><span class="tl-date">Sep 2023 — Feb 2024</span></div>
+            <div class="tl-card">
+              <h3>Análisis de Datos</h3>
+              <p class="tl-company"><i class="bi bi-person-workspace"></i> Prácticas profesionales</p>
+              <ul>
+                <li>Bases de datos con SQL Server, MySQL y MongoDB.</li>
+                <li>Informes y dashboards interactivos en Power BI.</li>
+                <li>Automatización de tareas analíticas con Python.</li>
+              </ul>
+              <ul class="tags"><li>Power BI</li><li>SQL Server</li><li>Python</li><li>MongoDB</li></ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-meta"><span class="tl-date">Mar 2020 — Sep 2023</span></div>
+            <div class="tl-card">
+              <h3>Desarrollador de sitios web</h3>
+              <p class="tl-company"><i class="bi bi-person-workspace"></i> Prácticas profesionales · CABA</p>
+              <ul>
+                <li>Desarrollo web con HTML5, CSS3, JavaScript, React, TypeScript, Bootstrap y Tailwind.</li>
+                <li>Diagramas de casos de uso, de clases y de base de datos; planes de prueba y documentos de diseño.</li>
+                <li>Metodologías ágiles con Trello y Jira.</li>
+              </ul>
+              <a class="link-arrow" href="#laboratorio">Ver proyectos <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Trayectoria anterior, plegada -->
+        <details class="earlier reveal">
+          <summary>
+            <span><i class="bi bi-clock-history"></i> Trayectoria anterior: calidad, procesos y seguridad (2010 – 2021)</span>
+            <i class="bi bi-chevron-down chev" aria-hidden="true"></i>
+          </summary>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6"><div class="earlier-item"><strong>Encargado de tienda</strong><span>Endorfina Bicicletas · 2018 – 2021</span></div></div>
+            <div class="col-md-6"><div class="earlier-item"><strong>Inspector de Seguridad, Salud y Medio Ambiente</strong><span>Autónomo · 2016 – 2018</span></div></div>
+            <div class="col-md-6"><div class="earlier-item"><strong>Analista de control de calidad</strong><span>Gador · 2015 – 2016 · SAP</span></div></div>
+            <div class="col-md-6"><div class="earlier-item"><strong>Inspector de control y aseguramiento de la calidad</strong><span>Instituto Biológico Contemporáneo · 2013 – 2015</span></div></div>
+            <div class="col-md-6"><div class="earlier-item"><strong>Operador de producción (GMP)</strong><span>Laboratorios Poen · 2011 – 2012</span></div></div>
+            <div class="col-md-6"><div class="earlier-item"><strong>Operador de producción (GMP)</strong><span>Laboratorios Andrómaco · 2010 – 2011</span></div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS DESTACADOS ===================== -->
+    <section class="section section-alt" id="proyectos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Proyectos destacados</span>
+          <h2 class="section-title">Trabajo como Analista Funcional</h2>
+          <p class="section-sub">Algunos de los proyectos en los que participé en canales digitales de atención.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-shield-lock"></i></div>
+              <h3>Cambio de email con validación OTP</h3>
+              <p>Diseño del flujo funcional para que los usuarios actualicen su email de forma segura, validando con un código de un solo uso.</p>
+              <ul class="tags tags-sm"><li>Flujos</li><li>Seguridad</li><li>UX</li></ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-phone"></i></div>
+              <h3>Optimización de canales digitales</h3>
+              <p>Mejoras funcionales y testing en web, app móvil, WhatsApp y tótem, con foco en reducir errores en producción.</p>
+              <ul class="tags tags-sm"><li>Multicanal</li><li>Testing</li><li>Jira</li></ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="card-feature">
+              <div class="icon"><i class="bi bi-chat-square-heart"></i></div>
+              <h3>Mejoras UX en atención digital</h3>
+              <p>Prototipos en Figma y soluciones asistidas por IA para hacer más ágil y clara la atención a usuarios.</p>
+              <ul class="tags tags-sm"><li>Figma</li><li>IA</li><li>UX/UI</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CASO DE ESTUDIO: BIX (ACTUAL) ===================== -->
+    <section class="section case case-bix" id="bix">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5">
+          <div class="col-lg-6 reveal">
+            <span class="badge-live"><span class="dot" aria-hidden="true"></span> Proyecto actual · En curso</span>
+            <span class="section-kicker d-block mt-3">Caso de estudio · Product Design</span>
+            <h2 class="section-title">Bix: gestión para talleres y tiendas de micromovilidad</h2>
+            <p class="section-sub">
+              SaaS B2B mobile-first para bicicleterías y talleres de e-bikes y monopatines eléctricos que reemplaza
+              el cuaderno, el Excel y el WhatsApp informal por un flujo <strong>Ticket-First</strong> que une el taller y la tienda en tiempo real.
+            </p>
+            <p class="course-ref">
+              <i class="bi bi-mortarboard"></i>
+              <span>Proyecto que desarrollo en el <a href="https://www.espacioux.com/curso-de-product-design-ux-ui" target="_blank" rel="noopener">Curso de Product Design + UX/UI con IA</a> de Espacio UX.</span>
+            </p>
+            <dl class="case-meta">
+              <div><dt>Rol</dt><dd>Product Designer · proyecto de curso</dd></div>
+              <div><dt>Etapa</dt><dd>PRD v1.0 (MVP) listo · Diseño UI en curso</dd></div>
+              <div><dt>Plataforma</dt><dd>Web + Mobile (mobile-first)</dd></div>
+              <div><dt>Mercado</dt><dd>Argentina, con escala LatAm</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="case-hero">
+              <img src="assets/img/bix/ingreso.jpg" alt="" class="ch-1" loading="lazy">
+              <img src="assets/img/bix/ordenes.jpg" alt="" class="ch-2" loading="lazy">
+              <img src="assets/img/bix/stock.jpg" alt="" class="ch-3" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Research -->
+        <div class="reveal">
+          <h3 class="mini-title">Lo que mostró el research</h3>
+          <p class="bix-method"><i class="bi bi-search"></i> Desktop research · Benchmark competitivo · Encuesta a 30 locales · 6 entrevistas en profundidad</p>
+        </div>
+        <div class="row g-3 mb-5">
+          <div class="col-6 col-lg-3 reveal"><div class="stat"><span class="stat-num">80%</span><span class="stat-label">de los locales opera con cuaderno y WhatsApp</span></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="stat"><span class="stat-num">60%</span><span class="stat-label">abandonó un software porque frenaba el trabajo físico</span></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="stat"><span class="stat-num">65%</span><span class="stat-label">no controla los repuestos que pasan del salón al taller</span></div></div>
+          <div class="col-6 col-lg-3 reveal"><div class="stat"><span class="stat-num">70%</span><span class="stat-label">no deja registro al recibir un vehículo eléctrico</span></div></div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-5 reveal">
+            <div class="case-box reframe">
+              <h3><i class="bi bi-arrow-repeat"></i> El problema, reformulado</h3>
+              <p class="reframe-before"><span>Pedido inicial</span><em>"Dos herramientas: una agenda para el taller y una caja para la tienda."</em></p>
+              <p class="reframe-after"><span>Lo que encontramos</span>Un problema estructural en cuatro frentes: fricción física al cargar datos, stock fantasma entre salón y taller, colapso de consultas por WhatsApp y exposición legal por baterías de litio.</p>
+            </div>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="row g-3 h-100">
+              <div class="col-md-6">
+                <div class="persona">
+                  <div class="persona-head"><span class="avatar">S</span><div><strong>Sebastián, 36</strong><small>Persona primaria · Dueño y mecánico</small></div></div>
+                  <blockquote>"Si para anotar un arreglo me tengo que lavar las manos y caminar hasta la PC, a la semana volví al cuaderno."</blockquote>
+                  <p><b>Necesita:</b> velocidad al lado del caballete y respaldo ante reclamos.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="persona">
+                  <div class="persona-head"><span class="avatar alt">V</span><div><strong>Valeria, 41</strong><small>Persona secundaria · Mostrador y caja</small></div></div>
+                  <blockquote>"El infierno es lo que pasa entre la puerta del taller y el mostrador."</blockquote>
+                  <p><b>Necesita:</b> stock único en tiempo real y órdenes listas para cobrar.</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="rule"><i class="bi bi-signpost-split"></i> <span><strong>Regla de priorización:</strong> ante una tensión entre sumar control administrativo y mantener la velocidad del mecánico, gana Sebastián. Si el mecánico deja de cargar datos, el producto pierde sentido para los dos.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flujo -->
+        <div class="reveal mb-5">
+          <h3 class="mini-title">Flujo operativo que cubre el MVP</h3>
+          <ol class="flow">
+            <li><span class="flow-n">1</span><strong>Ingreso</strong><small>Alta en menos de 60 s, fotos y checklist de litio</small></li>
+            <li><span class="flow-n">2</span><strong>Diagnóstico</strong><small>Estado en vivo y aviso por WhatsApp</small></li>
+            <li><span class="flow-n">3</span><strong>Reparación y stock</strong><small>"Usar en taller": disponible → reservado</small></li>
+            <li><span class="flow-n">4</span><strong>Aviso</strong><small>Plantilla "Listo para retirar"</small></li>
+            <li><span class="flow-n">5</span><strong>Cobro</strong><small>Resumen consolidado y baja del stock</small></li>
+          </ol>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-list-check"></i> Alcance del MVP (MoSCoW)</h3>
+              <ul class="feat">
+                <li><span>F1</span>Alta rápida de orden de trabajo (&lt; 60 s)</li>
+                <li><span>F2</span>Evidencia fotográfica y checklist de batería de litio</li>
+                <li><span>F3</span>Comprobante con condiciones del taller por WhatsApp</li>
+                <li><span>F4</span>Estados de reparación y plantillas de aviso</li>
+                <li><span>F5</span>Inventario unificado con reserva "Usar en taller"</li>
+                <li><span>F6</span>Venta rápida de mostrador sobre el mismo stock</li>
+                <li><span>F7</span>Resumen consolidado para cobrar</li>
+              </ul>
+              <p class="note"><b>Fuera a propósito:</b> facturación AFIP, WhatsApp Business API paga, IA predictiva y app para el cliente final, para cuidar la velocidad y el costo cero del plan Freemium.</p>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-bullseye"></i> Cómo medimos el éxito (HEART)</h3>
+              <div class="north"><small>Métrica norte</small>Órdenes cerradas por semana con circuito completo: alta + reserva de stock o aviso por WhatsApp.</div>
+              <div class="heart">
+                <div><b>&lt; 60 s</b><span>Task success: tiempo medio de alta · finalización ≥ 85%</span></div>
+                <div><b>≥ 70%</b><span>Engagement: órdenes con al menos un envío por WhatsApp</span></div>
+                <div><b>≥ 45%</b><span>Retention: talleres activos a los 30 días</span></div>
+              </div>
+              <p class="note"><b>Métricas descartadas:</b> descargas y tiempo en la app. En un taller, pasar mucho tiempo en pantalla es una señal de fricción, no de éxito.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4 reveal">
+          <h3 class="mini-title m-0">Pantallas conceptuales</h3>
+          <span class="concept-note"><i class="bi bi-info-circle"></i> Ilustraciones a partir de los requisitos del PRD. El diseño UI final está en desarrollo.</span>
+        </div>
+        <ul class="screens screens-6 reveal">
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/ordenes.jpg" data-title="Tablero de órdenes">
+              <img src="assets/img/bix/ordenes.jpg" alt="Pantalla conceptual de Bix: Tablero de órdenes" loading="lazy">
+              <span class="screen-label">Tablero de órdenes</span>
+            </button>
+          </li>
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/ingreso.jpg" data-title="Ingreso express (F1)">
+              <img src="assets/img/bix/ingreso.jpg" alt="Pantalla conceptual de Bix: Ingreso express (F1)" loading="lazy">
+              <span class="screen-label">Ingreso express (F1)</span>
+            </button>
+          </li>
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/litio.jpg" data-title="Fotos y checklist de litio (F2)">
+              <img src="assets/img/bix/litio.jpg" alt="Pantalla conceptual de Bix: Fotos y checklist de litio (F2)" loading="lazy">
+              <span class="screen-label">Fotos y checklist de litio (F2)</span>
+            </button>
+          </li>
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/whatsapp.jpg" data-title="Comprobante por WhatsApp (F3/F4)">
+              <img src="assets/img/bix/whatsapp.jpg" alt="Pantalla conceptual de Bix: Comprobante por WhatsApp (F3/F4)" loading="lazy">
+              <span class="screen-label">Comprobante por WhatsApp (F3/F4)</span>
+            </button>
+          </li>
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/stock.jpg" data-title="Usar en taller · stock (F5)">
+              <img src="assets/img/bix/stock.jpg" alt="Pantalla conceptual de Bix: Usar en taller · stock (F5)" loading="lazy">
+              <span class="screen-label">Usar en taller · stock (F5)</span>
+            </button>
+          </li>
+          <li class="screen">
+            <button type="button" class="screen-btn" data-app="Bix" data-src="assets/img/bix/cobro.jpg" data-title="Cierre y cobro (F7)">
+              <img src="assets/img/bix/cobro.jpg" alt="Pantalla conceptual de Bix: Cierre y cobro (F7)" loading="lazy">
+              <span class="screen-label">Cierre y cobro (F7)</span>
+            </button>
+          </li>
+        </ul>
+        <p class="screens-hint"><i class="bi bi-hand-index"></i> Tocá una pantalla para verla completa.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CASO DE ESTUDIO: KEEPITFIT ===================== -->
+    <section class="section section-alt case" id="keepitfit">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5">
+          <div class="col-lg-6 reveal">
+            <span class="section-kicker">Caso de estudio UX/UI · Proyecto personal</span>
+            <h2 class="section-title">KeepItFit: app de entrenamiento de calistenia</h2>
+            <p class="section-sub">
+              Una app para alumnos y profesores de calistenia: rutinas organizadas por ciclos,
+              entrenamiento guiado paso a paso, comunidad y gestión de pagos de la membresía.
+            </p>
+            <dl class="case-meta">
+              <div><dt>Rol</dt><dd>Análisis funcional, flujos y diseño UI</dd></div>
+              <div><dt>Plataforma</dt><dd>App móvil</dd></div>
+              <div><dt>Herramientas</dt><dd>Figma · IA generativa</dd></div>
+              <div><dt>Año</dt><dd>2026</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="case-hero">
+              <img src="assets/img/keepitfit/entrenamiento-activo.jpg" alt="" class="ch-1" loading="lazy">
+              <img src="assets/img/keepitfit/dashboard.jpg" alt="" class="ch-2" loading="lazy">
+              <img src="assets/img/keepitfit/comunidad.jpg" alt="" class="ch-3" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-lightbulb"></i> Qué resuelve</h3>
+              <ul>
+                <li><strong>Alumno:</strong> sabe qué entrenar cada día, sigue la sesión con series, descanso y RIR, y registra su progreso.</li>
+                <li><strong>Profesor:</strong> ve asistencia, niveles y pagos de todos sus alumnos desde un panel, y asigna rutinas.</li>
+                <li><strong>Pagos:</strong> el alumno sube su comprobante y el profesor lo aprueba, con estados claros.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-vector-pen"></i> Decisiones de diseño</h3>
+              <ul>
+                <li>Modo oscuro con rojo de alto contraste, legible en el gimnasio o al aire libre.</li>
+                <li>Botones grandes en el entrenamiento activo, para usar entre series sin precisión.</li>
+                <li>Estados con color consistente: verde aprobado, amarillo pendiente, rojo rechazado.</li>
+                <li>Navegación inferior con 5 secciones fijas: Dashboard, Rutinas, Entrenar, Comunidad y Perfil.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 reveal">
+          <h3 class="mini-title m-0">Pantallas del diseño</h3>
+          <div class="screen-filters" role="group" aria-label="Filtrar pantallas">
+            <button type="button" class="filter active" data-filter="all">Todas</button>
+            <button type="button" class="filter" data-filter="alumno">Alumno</button>
+            <button type="button" class="filter" data-filter="profesor">Profesor</button>
+            <button type="button" class="filter" data-filter="acceso">Acceso</button>
+          </div>
+        </div>
+
+        <ul class="screens reveal">
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/dashboard.jpg" data-title="Dashboard del alumno">
+              <img src="assets/img/keepitfit/dashboard.jpg" alt="Pantalla de KeepItFit: Dashboard del alumno" loading="lazy">
+              <span class="screen-label">Dashboard del alumno</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/rutinas.jpg" data-title="Mis rutinas">
+              <img src="assets/img/keepitfit/rutinas.jpg" alt="Pantalla de KeepItFit: Mis rutinas" loading="lazy">
+              <span class="screen-label">Mis rutinas</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/entrenamiento-activo.jpg" data-title="Entrenamiento activo">
+              <img src="assets/img/keepitfit/entrenamiento-activo.jpg" alt="Pantalla de KeepItFit: Entrenamiento activo" loading="lazy">
+              <span class="screen-label">Entrenamiento activo</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/cronometro.jpg" data-title="Cronómetro e intervalos">
+              <img src="assets/img/keepitfit/cronometro.jpg" alt="Pantalla de KeepItFit: Cronómetro e intervalos" loading="lazy">
+              <span class="screen-label">Cronómetro e intervalos</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/comunidad.jpg" data-title="Comunidad">
+              <img src="assets/img/keepitfit/comunidad.jpg" alt="Pantalla de KeepItFit: Comunidad" loading="lazy">
+              <span class="screen-label">Comunidad</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/perfil.jpg" data-title="Perfil del alumno">
+              <img src="assets/img/keepitfit/perfil.jpg" alt="Pantalla de KeepItFit: Perfil del alumno" loading="lazy">
+              <span class="screen-label">Perfil del alumno</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/editar-perfil.jpg" data-title="Editar perfil">
+              <img src="assets/img/keepitfit/editar-perfil.jpg" alt="Pantalla de KeepItFit: Editar perfil" loading="lazy">
+              <span class="screen-label">Editar perfil</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/membresia.jpg" data-title="Mi membresía">
+              <img src="assets/img/keepitfit/membresia.jpg" alt="Pantalla de KeepItFit: Mi membresía" loading="lazy">
+              <span class="screen-label">Mi membresía</span>
+            </button>
+          </li>
+          <li class="screen" data-group="alumno">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/pagos.jpg" data-title="Pagos y membresía">
+              <img src="assets/img/keepitfit/pagos.jpg" alt="Pantalla de KeepItFit: Pagos y membresía" loading="lazy">
+              <span class="screen-label">Pagos y membresía</span>
+            </button>
+          </li>
+          <li class="screen" data-group="profesor">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/panel-admin.jpg" data-title="Panel del profesor">
+              <img src="assets/img/keepitfit/panel-admin.jpg" alt="Pantalla de KeepItFit: Panel del profesor" loading="lazy">
+              <span class="screen-label">Panel del profesor</span>
+            </button>
+          </li>
+          <li class="screen" data-group="acceso">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/iniciar-sesion.jpg" data-title="Iniciar sesión">
+              <img src="assets/img/keepitfit/iniciar-sesion.jpg" alt="Pantalla de KeepItFit: Iniciar sesión" loading="lazy">
+              <span class="screen-label">Iniciar sesión</span>
+            </button>
+          </li>
+          <li class="screen" data-group="acceso">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/registro.jpg" data-title="Registro">
+              <img src="assets/img/keepitfit/registro.jpg" alt="Pantalla de KeepItFit: Registro" loading="lazy">
+              <span class="screen-label">Registro</span>
+            </button>
+          </li>
+          <li class="screen" data-group="acceso">
+            <button type="button" class="screen-btn" data-app="KeepItFit" data-src="assets/img/keepitfit/recuperar.jpg" data-title="Recuperar contraseña">
+              <img src="assets/img/keepitfit/recuperar.jpg" alt="Pantalla de KeepItFit: Recuperar contraseña" loading="lazy">
+              <span class="screen-label">Recuperar contraseña</span>
+            </button>
+          </li>
+        </ul>
+        <p class="screens-hint"><i class="bi bi-hand-index"></i> Tocá una pantalla para verla completa.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CASO DE ESTUDIO: CALIX ===================== -->
+    <section class="section case" id="calix">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5 flex-lg-row-reverse">
+          <div class="col-lg-6 reveal">
+            <span class="section-kicker">Caso de estudio UX/UI · Proyecto personal</span>
+            <h2 class="section-title">CaliX: entrenamiento de calistenia gamificado</h2>
+            <p class="section-sub">
+              Una app para atletas que entrenan por su cuenta: rachas, niveles y logros para sostener la
+              motivación, rutinas filtradas por nivel, entrenamiento con música integrada y noticias del mundo de la calistenia.
+            </p>
+            <dl class="case-meta">
+              <div><dt>Rol</dt><dd>Análisis funcional, flujos y diseño UI</dd></div>
+              <div><dt>Plataforma</dt><dd>App móvil</dd></div>
+              <div><dt>Herramientas</dt><dd>Figma · IA generativa</dd></div>
+              <div><dt>Año</dt><dd>2026</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="case-hero">
+              <img src="assets/img/calix/inicio-dark.jpg" data-dark="assets/img/calix/inicio-dark.jpg" data-light="assets/img/calix/inicio-light.jpg" alt="" class="ch-1" loading="lazy">
+              <img src="assets/img/calix/descanso-dark.jpg" data-dark="assets/img/calix/descanso-dark.jpg" data-light="assets/img/calix/descanso-light.jpg" alt="" class="ch-2" loading="lazy">
+              <img src="assets/img/calix/perfil-dark.jpg" data-dark="assets/img/calix/perfil-dark.jpg" data-light="assets/img/calix/perfil-light.jpg" alt="" class="ch-3" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-lightbulb"></i> Qué resuelve</h3>
+              <ul>
+                <li><strong>Motivación:</strong> rachas, niveles, rangos y logros convierten la constancia en un juego.</li>
+                <li><strong>Saber qué entrenar:</strong> rutinas agrupadas por objetivo y filtradas por nivel (principiante, intermedio, avanzado).</li>
+                <li><strong>Durante la sesión:</strong> descanso con temporizador, próximo ejercicio y reproductor de música en la misma pantalla.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="case-box">
+              <h3><i class="bi bi-vector-pen"></i> Decisiones de diseño</h3>
+              <ul>
+                <li>Identidad "neon energy": degradado violeta → turquesa para acciones y progreso.</li>
+                <li>Progreso visual con anillos y barras, legible de un vistazo.</li>
+                <li>Navegación inferior simple con 4 secciones: Inicio, Rutinas, Noticias y Perfil.</li>
+                <li>Sistema con modo oscuro y modo claro: mismas pantallas y componentes, con paletas adaptadas a cada tema.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 reveal">
+          <h3 class="mini-title m-0">Pantallas del diseño</h3>
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+          <div class="mode-switch" role="group" aria-label="Ver pantallas en modo oscuro o claro">
+            <button type="button" class="mode-btn active" data-mode="dark" aria-pressed="true"><i class="bi bi-moon-stars-fill"></i> Oscuro</button>
+            <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><i class="bi bi-sun-fill"></i> Claro</button>
+          </div>
+          <div class="screen-filters" role="group" aria-label="Filtrar pantallas de CaliX">
+            <button type="button" class="filter active" data-filter="all">Todas</button>
+            <button type="button" class="filter" data-filter="acceso">Onboarding y acceso</button>
+            <button type="button" class="filter" data-filter="app">App</button>
+          </div>
+          </div>
+        </div>
+
+        <ul class="screens reveal">
+          <li class="screen" data-group="acceso">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/onboarding-dark.jpg" data-dark="assets/img/calix/onboarding-dark.jpg" data-light="assets/img/calix/onboarding-light.jpg" data-title="Onboarding" data-app="CaliX">
+              <img src="assets/img/calix/onboarding-dark.jpg" data-dark="assets/img/calix/onboarding-dark.jpg" data-light="assets/img/calix/onboarding-light.jpg" alt="Pantalla de CaliX: Onboarding" loading="lazy">
+              <span class="screen-label">Onboarding</span>
+            </button>
+          </li>
+          <li class="screen short" data-group="acceso">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/iniciar-sesion-dark.jpg" data-dark="assets/img/calix/iniciar-sesion-dark.jpg" data-light="assets/img/calix/iniciar-sesion-light.jpg" data-title="Iniciar sesión" data-app="CaliX">
+              <img src="assets/img/calix/iniciar-sesion-dark.jpg" data-dark="assets/img/calix/iniciar-sesion-dark.jpg" data-light="assets/img/calix/iniciar-sesion-light.jpg" alt="Pantalla de CaliX: Iniciar sesión" loading="lazy">
+              <span class="screen-label">Iniciar sesión</span>
+            </button>
+          </li>
+          <li class="screen short" data-group="acceso">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/registro-dark.jpg" data-dark="assets/img/calix/registro-dark.jpg" data-light="assets/img/calix/registro-light.jpg" data-title="Registro" data-app="CaliX">
+              <img src="assets/img/calix/registro-dark.jpg" data-dark="assets/img/calix/registro-dark.jpg" data-light="assets/img/calix/registro-light.jpg" alt="Pantalla de CaliX: Registro" loading="lazy">
+              <span class="screen-label">Registro</span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/inicio-dark.jpg" data-dark="assets/img/calix/inicio-dark.jpg" data-light="assets/img/calix/inicio-light.jpg" data-title="Inicio · racha y progreso" data-app="CaliX">
+              <img src="assets/img/calix/inicio-dark.jpg" data-dark="assets/img/calix/inicio-dark.jpg" data-light="assets/img/calix/inicio-light.jpg" alt="Pantalla de CaliX: Inicio · racha y progreso" loading="lazy">
+              <span class="screen-label">Inicio · racha y progreso</span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/rutinas-dark.jpg" data-dark="assets/img/calix/rutinas-dark.jpg" data-light="assets/img/calix/rutinas-light.jpg" data-title="Rutinas y progreso" data-app="CaliX">
+              <img src="assets/img/calix/rutinas-dark.jpg" data-dark="assets/img/calix/rutinas-dark.jpg" data-light="assets/img/calix/rutinas-light.jpg" alt="Pantalla de CaliX: Rutinas y progreso" loading="lazy">
+              <span class="screen-label">Rutinas y progreso</span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/descanso-dark.jpg" data-dark="assets/img/calix/descanso-dark.jpg" data-light="assets/img/calix/descanso-light.jpg" data-title="Entrenamiento · descanso" data-app="CaliX">
+              <img src="assets/img/calix/descanso-dark.jpg" data-dark="assets/img/calix/descanso-dark.jpg" data-light="assets/img/calix/descanso-light.jpg" alt="Pantalla de CaliX: Entrenamiento · descanso" loading="lazy">
+              <span class="screen-label">Entrenamiento · descanso</span>
+            </button>
+          </li>
+          <li class="screen dark-only" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/musica-dark.jpg" data-dark="assets/img/calix/musica-dark.jpg" data-light="assets/img/calix/musica-dark.jpg" data-title="Reproductor de música integrado" data-app="CaliX">
+              <img src="assets/img/calix/musica-dark.jpg" data-dark="assets/img/calix/musica-dark.jpg" data-light="assets/img/calix/musica-dark.jpg" alt="Pantalla de CaliX: Reproductor de música integrado" loading="lazy">
+              <span class="screen-label">Reproductor de música integrado <small class="only-tag">Solo oscuro</small></span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/noticias-dark.jpg" data-dark="assets/img/calix/noticias-dark.jpg" data-light="assets/img/calix/noticias-light.jpg" data-title="Noticias" data-app="CaliX">
+              <img src="assets/img/calix/noticias-dark.jpg" data-dark="assets/img/calix/noticias-dark.jpg" data-light="assets/img/calix/noticias-light.jpg" alt="Pantalla de CaliX: Noticias" loading="lazy">
+              <span class="screen-label">Noticias</span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/perfil-dark.jpg" data-dark="assets/img/calix/perfil-dark.jpg" data-light="assets/img/calix/perfil-light.jpg" data-title="Perfil y logros" data-app="CaliX">
+              <img src="assets/img/calix/perfil-dark.jpg" data-dark="assets/img/calix/perfil-dark.jpg" data-light="assets/img/calix/perfil-light.jpg" alt="Pantalla de CaliX: Perfil y logros" loading="lazy">
+              <span class="screen-label">Perfil y logros</span>
+            </button>
+          </li>
+          <li class="screen" data-group="app">
+            <button type="button" class="screen-btn" data-src="assets/img/calix/editar-perfil-dark.jpg" data-dark="assets/img/calix/editar-perfil-dark.jpg" data-light="assets/img/calix/editar-perfil-light.jpg" data-title="Editar perfil" data-app="CaliX">
+              <img src="assets/img/calix/editar-perfil-dark.jpg" data-dark="assets/img/calix/editar-perfil-dark.jpg" data-light="assets/img/calix/editar-perfil-light.jpg" alt="Pantalla de CaliX: Editar perfil" loading="lazy">
+              <span class="screen-label">Editar perfil</span>
+            </button>
+          </li>
+        </ul>
+        <p class="screens-hint"><i class="bi bi-hand-index"></i> Tocá una pantalla para verla completa.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HABILIDADES ===================== -->
+    <section class="section section-alt" id="habilidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Habilidades</span>
+          <h2 class="section-title">Herramientas y conocimientos</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="skill-group">
+              <h3><i class="bi bi-clipboard-data"></i> Análisis funcional</h3>
+              <ul class="tags">
+                <li>Relevamiento</li><li>Casos de uso</li><li>Historias de usuario</li><li>Diagramas de flujo</li>
+                <li>Especificaciones</li><li>Scrum</li><li>Agile</li><li>Jira</li><li>Salesforce</li><li>Trello</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="skill-group">
+              <h3><i class="bi bi-palette"></i> UX/UI y QA</h3>
+              <ul class="tags">
+                <li>Figma</li><li>Wireframes</li><li>Prototipado</li><li>Diseño responsive</li>
+                <li>Testing funcional</li><li>Planes de prueba</li><li>Gestión de incidencias</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="skill-group">
+              <h3><i class="bi bi-database"></i> Datos</h3>
+              <ul class="tags">
+                <li>SQL</li><li>SQL Server</li><li>MySQL</li><li>MongoDB</li>
+                <li>Teradata</li><li>Power BI</li><li>Grafana</li><li>ETL</li><li>Control-M</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="skill-group">
+              <h3><i class="bi bi-code-slash"></i> Base técnica</h3>
+              <ul class="tags">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li>
+                <li>Angular</li><li>Bootstrap</li><li>Tailwind</li><li>Java</li><li>Python</li><li>Git</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="soft-skills reveal">
+          <span><i class="bi bi-check2-circle"></i> Atención al detalle</span>
+          <span><i class="bi bi-check2-circle"></i> Trabajo colaborativo</span>
+          <span><i class="bi bi-check2-circle"></i> Comunicación con stakeholders</span>
+          <span><i class="bi bi-check2-circle"></i> Adaptación al cambio</span>
+          <span><i class="bi bi-translate"></i> Español nativo · Inglés técnico</span>
+        </div>
+
+        <div class="ai-tools reveal">
+          <h3><i class="bi bi-stars"></i> Herramientas de IA</h3>
+          <ul class="tags"><li>ChatGPT</li><li>Copilot</li><li>Gemini</li><li>Prompts estructurados</li><li>Automatizaciones</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LABORATORIO DE DESARROLLO ===================== -->
+    <section class="section" id="laboratorio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Laboratorio de desarrollo</span>
+          <h2 class="section-title">Proyectos de mi etapa como desarrollador</h2>
+          <p class="section-sub">
+            Aunque hoy mi foco es el análisis funcional, programar me dio una base técnica que uso todos los días
+            para diseñar soluciones viables y entenderme con los equipos de desarrollo.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <a class="project" href="https://wizardly-neumann-4597be.netlify.app/" target="_blank" rel="noopener">
+              <div class="project-top"><i class="bi bi-cash-coin"></i><i class="bi bi-box-arrow-up-right ext"></i></div>
+              <h3>Préstamos personales</h3>
+              <p>Simulador de préstamos personales.</p>
+              <ul class="tags tags-sm"><li>React</li></ul>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <a class="project" href="https://zealous-mcclintock-6b4c98.netlify.app/" target="_blank" rel="noopener">
+              <div class="project-top"><i class="bi bi-images"></i><i class="bi bi-box-arrow-up-right ext"></i></div>
+              <h3>Galería de personajes</h3>
+              <p>Consumo de una API pública con galería de personajes de una serie.</p>
+              <ul class="tags tags-sm"><li>React</li><li>API REST</li></ul>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <a class="project" href="https://stoic-mcnulty-13bc51.netlify.app/" target="_blank" rel="noopener">
+              <div class="project-top"><i class="bi bi-person-lines-fill"></i><i class="bi bi-box-arrow-up-right ext"></i></div>
+              <h3>Agenda de empleados</h3>
+              <p>Gestión de empleados para una empresa.</p>
+              <ul class="tags tags-sm"><li>JavaScript</li></ul>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <a class="project" href="https://agenda-react-vite-veterinary.netlify.app/" target="_blank" rel="noopener">
+              <div class="project-top"><i class="bi bi-heart-pulse"></i><i class="bi bi-box-arrow-up-right ext"></i></div>
+              <h3>Agenda veterinaria</h3>
+              <p>Agenda de turnos y personal para una veterinaria.</p>
+              <ul class="tags tags-sm"><li>React</li><li>Vite</li></ul>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 reveal">
+          <a class="btn btn-outline-brand" href="https://github.com/MatiasMinig" target="_blank" rel="noopener">
+            <i class="bi bi-github me-2"></i>Ver más en GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FORMACIÓN ===================== -->
+    <section class="section section-alt" id="formacion">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Formación</span>
+          <h2 class="section-title">Educación y certificaciones</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7 reveal">
+            <div class="edu-list">
+              <div class="edu edu-now">
+                <span class="edu-year">2026 – En curso</span>
+                <div><h3>Curso de Product Design + UX/UI con IA</h3><p>Espacio UX · Research, definición de producto, PRD, prototipado con IA y design systems</p>
+                <a class="link-arrow" href="https://www.espacioux.com/curso-de-product-design-ux-ui" target="_blank" rel="noopener">Ver el curso <i class="bi bi-arrow-right"></i></a></div>
+              </div>
+              <div class="edu">
+                <span class="edu-year">2018 – 2022</span>
+                <div><h3>Técnico Superior en Análisis de Sistemas</h3><p>Instituto de Formación Técnica Superior N° 16 · CABA</p></div>
+              </div>
+              <div class="edu">
+                <span class="edu-year">2016 – 2018</span>
+                <div><h3>Licenciatura en Higiene y Seguridad en el Trabajo</h3><p>Universidad Nacional de Lomas de Zamora</p></div>
+              </div>
+              <div class="edu">
+                <span class="edu-year">2012 – 2015</span>
+                <div><h3>Técnico Superior en Seguridad e Higiene en el Trabajo</h3><p>Instituto de Formación Técnica Superior N° 19</p></div>
+              </div>
+              <div class="edu">
+                <span class="edu-year">2003 – 2009</span>
+                <div><h3>Técnico Químico</h3><p>E.T. N° 27 Hipólito Yrigoyen · CABA</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="cert-box">
+              <h3><i class="bi bi-patch-check"></i> Certificaciones</h3>
+              <ul>
+                <li>Consultas en SQL</li>
+                <li>Fundamentos de Big Data</li>
+                <li>MySQL esencial</li>
+                <li>Aprende React + Firebase</li>
+                <li>Programación con JavaScript</li>
+              </ul>
+              <a class="link-arrow" href="https://www.linkedin.com/in/matiasminig/" target="_blank" rel="noopener">Ver en LinkedIn <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <span class="section-kicker on-dark">Contacto</span>
+              <h2 class="section-title on-dark">¿Hablamos?</h2>
+              <p class="on-dark-muted">Estoy abierto a oportunidades como Analista Funcional o UX/UI. Escribime y te respondo a la brevedad.</p>
+            </div>
+            <div class="col-lg-6">
+              <div class="contact-links">
+                <a href="https://wa.me/5491122526435?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener" class="contact-link contact-link-wa">
+                  <i class="bi bi-whatsapp"></i>
+                  <span><small>WhatsApp · respuesta rápida</small>Escribime directo</span>
+                </a>
+                <a href="mailto:matiasminigsistemas@gmail.com" class="contact-link">
+                  <i class="bi bi-envelope"></i>
+                  <span><small>Email</small>matiasminigsistemas@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/matiasminig/" target="_blank" rel="noopener" class="contact-link">
+                  <i class="bi bi-linkedin"></i>
+                  <span><small>LinkedIn</small>/in/matiasminig</span>
+                </a>
+                <a href="https://github.com/MatiasMinig" target="_blank" rel="noopener" class="contact-link">
+                  <i class="bi bi-github"></i>
+                  <span><small>GitHub</small>MatiasMinig</span>
+                </a>
+                <!-- Behance: activar cuando haya al menos un proyecto publicado
+                <a href="https://www.behance.net/matiasminig" target="_blank" rel="noopener" class="contact-link">
+                  <i class="bi bi-behance"></i>
+                  <span><small>Behance</small>matiasminig</span>
+                </a>
+                -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© <span id="year">2026</span> Matías Minig · Buenos Aires, Argentina</span>
+      <a href="#inicio">Volver arriba <i class="bi bi-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5491122526435?text=Hola%20Mat%C3%ADas%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener" aria-label="Escribirme por WhatsApp">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <!-- Visor de pantallas (lightbox) -->
+  <div class="modal fade" id="screenModal" tabindex="-1" aria-labelledby="screenTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable screen-dialog">
+      <div class="modal-content screen-modal">
+        <div class="modal-header">
+          <h2 class="modal-title" id="screenTitle">Pantalla</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <img id="screenImg" src="" alt="">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-icon" id="screenPrev" aria-label="Pantalla anterior"><i class="bi bi-chevron-left"></i></button>
+          <span id="screenCount" class="screen-count"></span>
+          <button type="button" class="btn btn-icon" id="screenNext" aria-label="Pantalla siguiente"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
 </html>
